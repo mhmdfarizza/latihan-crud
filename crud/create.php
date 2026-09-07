@@ -1,14 +1,11 @@
 <?php
 include("koneksi.php");
-$id = $_GET['id'];
-$result = mysqli_query($koneksi, "SELECT * FROM siswa WHERE id='$id'");
-$data = mysqli_fetch_assoc($result);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nama = $_POST['Nama'];
     $kelas = $_POST['Kelas'];
 
-    $query = "UPDATE siswa SET Nama = '$nama', Kelas = '$kelas' WHERE id = '$id'";
+    $query = "INSERT INTO siswa (Nama, Kelas) VALUES ('$nama', '$kelas')";
     mysqli_query($koneksi, $query);
 
     header('Location: index.php');
@@ -21,24 +18,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tambah data</title>
+    <title>Tambah Data</title>
 </head>
+
 <body>
 
-    <h2>Tambah data siswa</h2>
+    <h2>Tambah Data Siswa</h2>
 
     <form method="POST">
-        <input type="hidden" name="id" value="<?= $data['id'] ?>">
         <label>NAMA:</label>
         <br>
-        <input type="text" name="Nama" value="<?= $data['Nama'] ?>" required>
+        <input type="text" name="Nama" required>
+
         <br><br>
+
         <label>KELAS:</label>
         <br>
-        <input type="text" name="Kelas" value="<?= $data['Kelas'] ?>" required>
+        <input type="text" name="Kelas" required>
+
         <br><br>
+
         <button type="submit">Simpan</button>
+
         <br><br>
+
         <a href="index.php">Kembali</a>
     </form>
 
